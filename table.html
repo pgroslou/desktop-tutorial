@@ -10,25 +10,28 @@
         <link rel="stylesheet" href="">
     </head>
     <body>
-        <h2>This is a test</h2>
-
-        <!-- <input type="radio" name="Food" id="Fruit" value="Fruit" checked><label for="Fruit">Fruit</label>
-        <input type="radio" name="Food" id="Vegetables" value="Vegetables"><label for="Vegetables">Vegetables</label> -->
+        <h2>This is a test</h2>       
         <select id="FoodChoice">
+            <option value=""></option>
             <option value="Fruit">Fruit</option>
             <option value="Vegetables">Vegetables</option>
             <option value="Snacks">Snacks</option>
         </select>
         <br>
         <button id="btnFood">Food</button>
+        <button id="btnClear">Clear</button>
         <br><br>
 
-        <table>
-            <!-- <thead>
+        <table>              
+            <thead>
                 <tr>
-                    <th>Fruits</th>                    
-                </tr>                
-            </thead> -->
+                    <th>Column 1</th>
+                    <th>Column 2</th>
+                    <th>Column 3</th>
+                    <th>Column 4</th>
+                    <th>Column 5</th>
+                </tr>
+            </thead>          
             <tbody id="Food">
                 <tr id="Fruit">
                     <td id="Apples">Apples</td>
@@ -58,25 +61,41 @@
         <span id="displayFood"></span>
         <script>
             const btnFood = document.getElementById('btnFood');
+            const btnClear = document.getElementById('btnClear');
             const selectedFood = document.getElementById('FoodChoice');
             const displayFood = document.getElementById('displayFood');            
             
-            btnFood.addEventListener('click', event=> {
-
-                const element = document.getElementById(selectedFood.value);
-                const children = element.children;   
+            btnFood.addEventListener('click', event => {     
+                
                 let txt = '';         
+                if (selectedFood.value === "") {
+                    txt = "Error: Select a Food Group";
+                    displayFood.textContent = txt;
+                    return;
+                }
 
+                const element = document.getElementById(selectedFood.value);                
+                const children = element.children;   
                 const childrenArray = Array.from(children);
                 
                 childrenArray.forEach(child => {                    
                     child.style.backgroundColor = "yellow";
                     txt += child.textContent + " ";                
-                })
-                
+                });                
                 displayFood.textContent = txt;
-
             });
+
+            btnClear.addEventListener('click', event => {
+
+                const elements = document.querySelectorAll('td');                              
+                elements.forEach(element => {                    
+                    element.style.backgroundColor = "white";                    
+                });                
+                displayFood.textContent = "";
+
+            })
+
+
 
 
 
