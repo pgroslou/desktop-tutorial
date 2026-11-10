@@ -16,15 +16,19 @@
             <option value="Fruit">Fruit</option>
             <option value="Vegetables">Vegetables</option>
             <option value="Snacks">Snacks</option>
+            <option value="Junk">Junk</option>
         </select>
         <br>
         <button id="btnFood">Food</button>
         <button id="btnClear">Clear</button>
+        <button id="btnPrev">Previous</button>
+        <button id="btnNext">Next</button>
         <br><br>
 
         <table>              
             <thead>
                 <tr>
+                    <th></th>
                     <th>Column 1</th>
                     <th>Column 2</th>
                     <th>Column 3</th>
@@ -34,6 +38,7 @@
             </thead>          
             <tbody id="Food">
                 <tr id="Fruit">
+                    <th>Fruit</th>
                     <td id="Apples">Apples</td>
                     <td id="Carrots">Carrots</td>
                     <td id="Cheese">Cheese</td>                
@@ -41,6 +46,7 @@
                     <td id="Potatoes">Potatoes</td>
                 </tr>
                 <tr id="Vegetables">
+                    <th>Vegetables</th>
                     <td id="Chips">Chips</td>                
                     <td id="Grapes">Grapes</td>
                     <td id="Onions">Onions</td>
@@ -48,12 +54,21 @@
                     <td id="Pretzels">Pretzels</td>
                 </tr> 
                 <tr id="Snacks">
-                    <td id="Chips">Chips</td>                
+                    <th>Snacks</th>
+                    <td id="Chips1">Chips1</td>                
                     <td id="Salami">Salami</td>
                     <td id="Celery">Celery</td>
                     <td id="Radish">Radish</td>
                     <td id="Pretzels">Pretzels</td>
-                </tr>               
+                </tr>
+                <tr id="Junk">
+                    <th>Junk</th>
+                    <td id="Chips2">Chips2</td>                
+                    <td id="Salami">Salami</td>
+                    <td id="Celery">Celery</td>
+                    <td id="Radish">Radish</td>
+                    <td id="Pretzels">Pretzels</td>
+                </tr>                           
             </tbody>
         </table>
         <br>
@@ -62,8 +77,13 @@
         <script>
             const btnFood = document.getElementById('btnFood');
             const btnClear = document.getElementById('btnClear');
+            const btnNext = document.getElementById('btnNext');
+            const btnPrev = document.getElementById('btnPrev');
             const selectedFood = document.getElementById('FoodChoice');
-            const displayFood = document.getElementById('displayFood');            
+            const displayFood = document.getElementById('displayFood'); 
+            let selectedElement;
+            let element;
+            let txt = '';    
             
             btnFood.addEventListener('click', event => {     
                 
@@ -76,8 +96,10 @@
 
                 const element = document.getElementById(selectedFood.value);                
                 const children = element.children;   
-                const childrenArray = Array.from(children);
-                
+                const childrenArray = Array.from(children);                
+
+                paintRow(childrenArray, 'yellow');
+
                 childrenArray.forEach(child => {                    
                     child.style.backgroundColor = "yellow";
                     txt += child.textContent + " ";                
@@ -85,23 +107,92 @@
                 displayFood.textContent = txt;
             });
 
-            btnClear.addEventListener('click', event => {
+            btnNext.addEventListener('click', event => {     
 
-                const elements = document.querySelectorAll('td');                              
+                txt = '';    
+                let i = 0;
+
+                if (selectedFood.value === "") {
+                    txt = "Error: Select a Food Group";
+                    displayFood.textContent = txt;
+                    return;
+                }
+
+                if(selectedElement !== undefined) {
+                    element = selectedElement;
+                } else {
+                    element = document.getElementById(selectedFood.value); 
+                }                
+
+                // const element = document.getElementById(selectedFood.value); 
+                const nextSib = element.nextElementSibling; 
+                
+                if (nextSib !== null) {
+                    selectedElement = nextSib;
+                    const children = nextSib.children;   
+                    const childrenArray = Array.from(children);                                      
+                    
+                    paintRow(childrenArray, 'green');
+                    // childrenArray.forEach(child => {    
+                    //     child.style.backgroundColor = "green";
+                    //     txt += child.textContent + " ";                                
+                    // });                
+                    displayFood.textContent = txt;
+                }
+            });
+
+            btnPrev.addEventListener('click', event => {     
+
+                txt = '';
+                // let i = 0;
+
+                if (selectedFood.value === "") {
+                    txt = "Error: Select a Food Group";
+                    displayFood.textContent = txt;
+                    return;
+                }
+
+                if(selectedElement !== undefined) {
+                    element = selectedElement;
+                } else {
+                    element = document.getElementById(selectedFood.value); 
+                }                
+                
+                const prevSib = element.previousElementSibling; 
+                
+                if (prevSib !== null) {
+                    selectedElement = prevSib;
+                    const children = prevSib.children;   
+                    const childrenArray = Array.from(children);                                      
+                    
+                    paintRow(childrenArray, 'blue');                   
+                    displayFood.textContent = txt;                    
+                }
+            });
+            
+            
+            btnClear.addEventListener('click', event => {
+                
+                const elements = document.querySelectorAll('td, th');                              
                 elements.forEach(element => {                    
                     element.style.backgroundColor = "white";                    
-                });                
+                });              
+                selectedElement = undefined;
                 displayFood.textContent = "";
-
-            })
-
-
-
-
-
+                
+            });  
             
+            function paintRow(chArray, color) {
 
-        </script>
+                chArray.forEach(child => {    
+                    child.style.backgroundColor = color;
+                    txt += child.textContent + " ";                                
+                }); 
+                               
+
+            }
+
+            </script>
         
     </body>
 </html>
