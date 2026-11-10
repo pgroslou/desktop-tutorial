@@ -17,6 +17,7 @@
             <option value="Vegetables">Vegetables</option>
             <option value="Snacks">Snacks</option>
             <option value="Junk">Junk</option>
+            <option value="Lunch">Lunch</option>
         </select>
         <br>
         <button id="btnFood">Food</button>
@@ -68,7 +69,15 @@
                     <td id="Celery">Celery</td>
                     <td id="Radish">Radish</td>
                     <td id="Pretzels">Pretzels</td>
-                </tr>                           
+                </tr> 
+                <tr id="Lunch">
+                    <th>Lunch</th>
+                    <td id="Sandwich">Sandwich</td>                
+                    <td id="Salami">Salami</td>
+                    <td id="Celery">Celery</td>
+                    <td id="Radish">Radish</td>
+                    <td id="Pretzels">Pretzels</td>
+                </tr>                                              
             </tbody>
         </table>
         <br>
@@ -87,7 +96,7 @@
             
             btnFood.addEventListener('click', event => {     
                 
-                let txt = '';         
+                txt = '';         
                 if (selectedFood.value === "") {
                     txt = "Error: Select a Food Group";
                     displayFood.textContent = txt;
@@ -98,19 +107,13 @@
                 const children = element.children;   
                 const childrenArray = Array.from(children);                
 
-                paintRow(childrenArray, 'yellow');
-
-                childrenArray.forEach(child => {                    
-                    child.style.backgroundColor = "yellow";
-                    txt += child.textContent + " ";                
-                });                
+                paintRow(childrenArray, 'yellow');                           
                 displayFood.textContent = txt;
             });
 
             btnNext.addEventListener('click', event => {     
 
-                txt = '';    
-                let i = 0;
+                txt = '';                    
 
                 if (selectedFood.value === "") {
                     txt = "Error: Select a Food Group";
@@ -132,19 +135,14 @@
                     const children = nextSib.children;   
                     const childrenArray = Array.from(children);                                      
                     
-                    paintRow(childrenArray, 'green');
-                    // childrenArray.forEach(child => {    
-                    //     child.style.backgroundColor = "green";
-                    //     txt += child.textContent + " ";                                
-                    // });                
+                    paintRow(childrenArray, 'green');                    
                     displayFood.textContent = txt;
                 }
             });
 
             btnPrev.addEventListener('click', event => {     
 
-                txt = '';
-                // let i = 0;
+                txt = '';               
 
                 if (selectedFood.value === "") {
                     txt = "Error: Select a Food Group";
