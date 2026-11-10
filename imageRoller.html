@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Roller</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <h2>Image Roller</h2>
+
+    <div class="slider">
+        
+        <div class="slides">
+            <img class="slide" id="BC-Pedal" src="images/BC-Pedal.png">            
+            <img class="slide" id="DS-Pedal" src="images/DS-Pedal.png">            
+            <img class="slide" id="FZ-Pedal" src="images/FZ-Pedal.png">            
+            <img class="slide" id="OD-Pedal" src="images/OD-Pedal.png">
+        </div>
+        
+        <button class="prev" id="btnPrev" onclick="prevSlide()">&#10094</button>    
+        <button class="next" id="btnNext" onclick="nextSlide()">&#10095</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll(".slides img");
+        let slideIndex = 0;
+        let intervalId = null;
+
+        document.addEventListener("DOMContentLoaded", initializeSlider);
+        
+        function initializeSlider(){
+            if(slides.length > 0){
+                slides[slideIndex].classList.add("displaySlide");
+                // intervalId = setInterval(nextSlide, 5000);
+            }
+        }
+
+        function showSlide(index){
+            if(index >= slides.length){
+                slideIndex = 0;
+            }
+            else if(index < 0){
+                slideIndex = slides.length - 1;
+            }
+
+            slides.forEach(slide => {
+                slide.classList.remove("displaySlide");
+            });
+            slides[slideIndex].classList.add("displaySlide");
+        }
+
+        function prevSlide(){
+            // clearInterval(intervalId);
+            slideIndex--;
+            showSlide(slideIndex);
+        }
+
+        function nextSlide(){
+            slideIndex++;
+            showSlide(slideIndex);
+        }
+
+
+
+
+    </script>
+
+</body>
+</html>

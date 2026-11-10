@@ -1,0 +1,20 @@
+body { 
+    background-color: darkgrey;    
+    font-family: sans-serif;     
+    margin: 10px;       
+}
+
+.slider {
+    position: relative;
+    margin: auto;
+    overflow: hidden;
+}
+
+.slider img {
+    width: 200px;
+    display: none;
+}
+
+img.displaySlide {
+    display: block;
+}
