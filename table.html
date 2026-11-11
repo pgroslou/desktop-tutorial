@@ -24,12 +24,12 @@
         <button id="btnClear">Clear</button>
         <button id="btnPrev">Previous</button>
         <button id="btnNext">Next</button>
+        <button id="btnSortTable">Sort Row</button>
         <br><br>
 
         <table>              
             <thead>
-                <tr>
-                    <th></th>
+                <tr>                    
                     <th>Column 1</th>
                     <th>Column 2</th>
                     <th>Column 3</th>
@@ -38,44 +38,39 @@
                 </tr>
             </thead>          
             <tbody id="Food">
-                <tr id="Fruit">
-                    <th>Fruit</th>
-                    <td id="Apples">Apples</td>
-                    <td id="Carrots">Carrots</td>
+                <tr id="Fruit">                    
+                    <td id="Potatoes">Potatoes</td>
+                    <td id="Avacado">Avacado</td>
                     <td id="Cheese">Cheese</td>                
                     <td id="Oranges">Oranges</td>
-                    <td id="Potatoes">Potatoes</td>
+                    <td id="Apples">Apples</td>
                 </tr>
-                <tr id="Vegetables">
-                    <th>Vegetables</th>
+                <tr id="Vegetables">                    
                     <td id="Chips">Chips</td>                
                     <td id="Grapes">Grapes</td>
                     <td id="Onions">Onions</td>
                     <td id="Crackers">Crackers</td>
                     <td id="Pretzels">Pretzels</td>
                 </tr> 
-                <tr id="Snacks">
-                    <th>Snacks</th>
-                    <td id="Chips1">Chips1</td>                
+                <tr id="Snacks">                    
                     <td id="Salami">Salami</td>
+                    <td id="Chips1">Chips1</td>                
                     <td id="Celery">Celery</td>
                     <td id="Radish">Radish</td>
                     <td id="Pretzels">Pretzels</td>
                 </tr>
-                <tr id="Junk">
-                    <th>Junk</th>
-                    <td id="Chips2">Chips2</td>                
+                <tr id="Junk">                    
+                    <td id="Coffee">Coffee</td>                
                     <td id="Salami">Salami</td>
-                    <td id="Celery">Celery</td>
                     <td id="Radish">Radish</td>
+                    <td id="Celery">Celery</td>
                     <td id="Pretzels">Pretzels</td>
                 </tr> 
-                <tr id="Lunch">
-                    <th>Lunch</th>
+                <tr id="Lunch">                    
+                    <td id="Radish">Radish</td>
                     <td id="Sandwich">Sandwich</td>                
                     <td id="Salami">Salami</td>
                     <td id="Celery">Celery</td>
-                    <td id="Radish">Radish</td>
                     <td id="Pretzels">Pretzels</td>
                 </tr>                                              
             </tbody>
@@ -103,7 +98,9 @@
                     return;
                 }
 
-                const element = document.getElementById(selectedFood.value);                
+                element = document.getElementById(selectedFood.value); 
+                console.log(selectedFood.value);     
+
                 const children = element.children;   
                 const childrenArray = Array.from(children);                
 
@@ -137,6 +134,8 @@
                     
                     paintRow(childrenArray, 'green');                    
                     displayFood.textContent = txt;
+                } else {
+                    console.log(element);
                 }
             });
 
@@ -165,10 +164,11 @@
                     
                     paintRow(childrenArray, 'blue');                   
                     displayFood.textContent = txt;                    
+                } else {
+                    console.log(element);
                 }
             });
-            
-            
+              
             btnClear.addEventListener('click', event => {
                 
                 const elements = document.querySelectorAll('td, th');                              
@@ -190,6 +190,41 @@
 
             }
 
+            btnSortTable.addEventListener('click', event => {
+
+                element = document.getElementById(selectedFood.value);
+                const tbody = document.querySelector('tbody');
+                const children = element.children;
+                const childrenArray = Array.from(children);  
+                
+                const dataArray = [];
+
+                childrenArray.forEach(child => {                    
+                    dataArray.push(child.textContent);                    
+                });
+
+                dataArray.sort();
+                console.log(dataArray);
+
+                let tr = element;
+
+                tbody.removeChild(tr);
+                tr = document.createElement('tr');
+                tr.setAttribute('id',selectedFood.value);
+                // tbody.appendChild(tr);
+                tbody.append(tr);
+
+                dataArray.forEach(val => {
+                    let td = document.createElement('td');
+                    tr.appendChild(td);
+                    td.textContent = val;
+                });
+
+                console.log(tr);
+
+            });
+
+            
             </script>
         
     </body>
